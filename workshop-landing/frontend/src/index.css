@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Fredoka', sans-serif;
+  }
+}
+
+@layer utilities {
+  /* PCB-silkscreen style module tag used to label each section, in keeping
+     with the robotics/firmware theme of the page. */
+  .module-tag {
+    @apply inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-circuit;
+  }
+  .module-tag::before {
+    content: '';
+    @apply w-2 h-2 rounded-full bg-mint;
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
